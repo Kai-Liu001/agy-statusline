@@ -34,7 +34,7 @@ case "$MODE" in
     fi
 
     REMOTE_CMD="mkdir -p ~/.cache/agy-statusline-sync && printf '%s\n' '${LOCAL_SHA}' > ~/.cache/agy-statusline-sync/last_sha && git -C ~/.gemini/antigravity-cli/agy-statusline pull --ff-only origin '${BRANCH}'"
-    if ssh -o BatchMode=yes -o ConnectTimeout=5 "$PEER" "$REMOTE_CMD"; then
+    if ssh -o BatchMode=yes -o ConnectTimeout=20 "$PEER" "$REMOTE_CMD"; then
       printf '%s\n' "$LOCAL_SHA" > "$LAST_SHA_FILE"
     fi
     ;;
